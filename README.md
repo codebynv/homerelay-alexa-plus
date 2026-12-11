@@ -210,3 +210,16 @@ aws lambda add-permission \
 
 ## 📜 License
 MIT License. Created for the Amazon Developer Hackathon.
+
+## Workspace development checks
+
+Run commands from the repository root because the project is organized as npm workspaces:
+
+- `npm run dev:web` starts the web app.
+- `npm run dev:server` starts the server workspace.
+- `npm run build:web` validates the web production build.
+- `npm run typecheck:server` checks server TypeScript types.
+- `npm run prepare:deploy` prepares deployment assets.
+
+For changes that cross the web/server boundary, validate both affected workspaces. Keep deployment configuration and local secrets in environment files rather than committed source.
+
