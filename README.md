@@ -223,3 +223,14 @@ Run commands from the repository root because the project is organized as npm wo
 
 For changes that cross the web/server boundary, validate both affected workspaces. Keep deployment configuration and local secrets in environment files rather than committed source.
 
+## Alexa action safety review
+
+For new or modified Alexa intents and server actions, verify the request-to-action boundary:
+
+- Handle missing, empty, or unexpected slot values without invoking a destructive action.
+- Ask for clarification when the requested household item or target is ambiguous.
+- Require confirmation for actions with meaningful real-world impact before execution.
+- Return a clear response when a downstream service is unavailable, and avoid reporting success until the action is confirmed.
+- Keep household data scoped to the intended user or account and avoid logging access tokens or sensitive values.
+
+Use the same validation rules in the server action layer even when the Alexa interaction model already constrains the input.
