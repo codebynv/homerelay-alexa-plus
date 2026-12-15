@@ -234,3 +234,13 @@ For new or modified Alexa intents and server actions, verify the request-to-acti
 - Keep household data scoped to the intended user or account and avoid logging access tokens or sensitive values.
 
 Use the same validation rules in the server action layer even when the Alexa interaction model already constrains the input.
+
+## Household task lifecycle checks
+
+For errands, reminders, and shared household tasks, verify the complete lifecycle:
+
+- Check that a newly created task has a clear owner, status, and due date when those fields are required.
+- Confirm that reassignment updates the intended task rather than creating a duplicate.
+- Test completion, cancellation, and overdue states separately.
+- Ensure reminders are not sent again when a completed task is retried or reprocessed.
+- Keep the response clear when a task is saved but a notification cannot be delivered.
